@@ -6,9 +6,11 @@
 <meta name="robots" content="noindex">
 <title>404 — Fora da pista! | FranForFit</title>
 <link rel="icon" href="/franforfit-previa-v76/img/monograma.svg">
+<link rel="preload" href="/franforfit-previa-v76/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/franforfit-previa-v76/fonts/montserrat.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-@font-face{font-family:Montserrat;src:url(/franforfit-previa-v76/fonts/montserrat.woff2) format("woff2");font-weight:100 900;font-display:swap}
-@font-face{font-family:Inter;src:url(/franforfit-previa-v76/fonts/inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:Montserrat;src:url(/franforfit-previa-v76/fonts/montserrat.woff2) format("woff2");font-weight:100 900;font-display:block}
+@font-face{font-family:Inter;src:url(/franforfit-previa-v76/fonts/inter.woff2) format("woff2");font-weight:100 900;font-display:block}
 *{box-sizing:border-box}
 body{
   margin:0;-webkit-text-size-adjust:100%;min-height:100svh;display:grid;place-items:center;
@@ -54,6 +56,7 @@ p{
   font-size:3.48cqw;letter-spacing:-.025em;line-height:1.17;
   text-wrap:balance;font-weight:500;
 }
+p strong{display:block}
 nav{
   position:absolute;left:60%;width:39.5%;top:71.2%;transform:translateY(-50%);
   display:flex;justify-content:space-evenly;
@@ -68,7 +71,7 @@ nav svg,.voltar svg{fill:none;stroke:currentColor;stroke-linecap:round;stroke-li
 nav svg{width:var(--icone);height:auto}
 .voltar{
   position:absolute;left:50%;top:92.7%;transform:translate(-50%,-50%);
-  display:flex;align-items:center;justify-content:center;
+  display:grid;align-items:center;justify-content:center;grid-template-columns:12.65em 1.48em;
   width:var(--controle);min-height:max(48px,var(--controle) * .18);border-radius:100px;
   background:linear-gradient(#e9107f,#d6006d 46%,#bd0060);color:white;
   font:800 calc(var(--controle) * .057)/1.2 Montserrat,sans-serif;
@@ -79,7 +82,7 @@ nav svg{width:var(--icone);height:auto}
 .voltar:hover{background:#bd0060}
 @media(max-width:740px){
   main{--controle:48vw;--icone:max(22px,5.76vw)}
-  .voltar{min-height:max(46px,var(--controle) * .2);font-size:calc(var(--controle) * .063);gap:.38em}
+  .voltar{min-height:max(46px,var(--controle) * .2);font-size:calc(var(--controle) * .063);gap:.5em}
 }
 @media(max-height:620px) and (min-width:560px){
   main{width:390px;--controle:min(45vw,clamp(228px,43svh,280px));--icone:24px}
