@@ -10,126 +10,166 @@
 @font-face{font-family:Montserrat;src:url(/franforfit-previa-v76/fonts/montserrat.woff2) format("woff2");font-weight:100 900;font-display:swap}
 @font-face{font-family:Inter;src:url(/franforfit-previa-v76/fonts/inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
 *{box-sizing:border-box}
-body{margin:0;background:#fff;color:#071a3a;font-family:Inter,Arial,sans-serif}
+body{
+  margin:0;-webkit-text-size-adjust:100%;min-height:100svh;display:grid;place-items:center;
+  background:linear-gradient(122deg,#1054cc,#071744 54%,#0d3286);
+  color:#071a3a;font-family:Inter,Arial,sans-serif;
+}
 a{color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
 a:focus-visible{outline:3px solid #071a3a;outline-offset:3px;box-shadow:0 0 0 4px white}
 img{display:block;width:100%;height:auto}
 main{
-  --topo:clamp(100px,15svh,154px);
-  --foto:min(40vw,clamp(230px,36.7svh,399px));
-  --base:max(0px,50svh - var(--topo)/2 - var(--foto)*1.12 - 40px);
-  --centro:max(27vw,min(30vw,50vw - 280px),50vw - 342px);
-  position:relative;isolation:isolate;overflow:clip;
-  display:grid;align-items:center;
-  min-height:max(100svh,calc(var(--topo) + var(--foto) * 894 / 399 + var(--base)));
-  padding:var(--topo) 0 var(--base);
+  /* O JPG define a altura e todas as posições da composição. */
+  position:relative;container-type:inline-size;text-align:center;
+  width:min(100%,clamp(432px,56.25svh,756px));
+  box-shadow:0 0 64px #04103966;
+  background:white;
+  /* Medida de referência dos controles da 404 anterior, independente do texto. */
+  --controle:min(44vw,clamp(316px,47svh,496px));
+  --icone:calc(.1 * var(--controle));
 }
-.faixa{position:absolute;inset:0 0 auto;width:100%;height:var(--topo);z-index:-1}
-.logo{
-  position:absolute;top:calc(var(--topo)*.095);left:clamp(5vw,50vw - 760px,15vw);
-  width:min(27vw, var(--topo)*.85);
-  filter:drop-shadow(0 0 5px #68adff99) drop-shadow(0 0 10px #004cff);
-}
+.logo{position:absolute;top:2.45%;left:33%;width:34%}
+.logo img{filter:drop-shadow(0 0 1.25cqw #9aceff99)}
 @media(prefers-reduced-motion:no-preference){
-  .logo img{animation:leve 4s ease-in-out infinite}
-  @keyframes leve{50%{transform:translateY(-3px)}}
+  .logo{animation:flutuar 4.8s ease-in-out infinite}
+  @keyframes flutuar{50%{transform:translateY(-1.8%)}}
 }
-.fran{position:absolute;bottom:var(--base);left:calc(var(--centro) - var(--foto)/2);width:var(--foto);z-index:-1}
-.pista{position:absolute;inset:0;width:100%;height:100%;overflow:visible;z-index:-1}
-.mensagem{
-  position:relative;text-align:center;justify-self:center;left:calc(50% - var(--centro));
-  width:min(44vw,clamp(316px,47svh,496px));container-type:inline-size;
-  padding:12px 0 clamp(52px,9svh,128px);
+.selo{
+  position:absolute;top:31.65%;left:56.6%;width:41.5%;
+  display:flex;align-items:center;justify-content:center;gap:1cqw;
+  padding:1.02cqw 0;white-space:nowrap;border:1px solid #133a97;border-radius:2cqw;
+  color:#0b2263;font-size:2.38cqw;letter-spacing:-.025em;font-weight:750;line-height:1.15;
+  box-shadow:0 .4cqw 1cqw #071a3a22;
 }
-.selo{display:inline-block;white-space:nowrap;border:1.5px solid;border-radius:2em;padding:.42em .9em;font-size:max(11px,3.65cqw);line-height:1.15;font-weight:600}
-.numero{
-  margin:.12em 0 .14em;font:800 46cqw/.84 Montserrat,sans-serif;
-  color:#0057ff;letter-spacing:-.008em;text-indent:-.008em;
-  text-shadow:.017em .021em 0 #a3bfff;
+.selo::before,.selo::after{content:"";width:2.4cqw;height:.35cqw;background:#0057ff;border-radius:1em}
+.numero{position:absolute;top:35.9%;left:42.2%;width:56.3%;height:auto}
+h1{
+  position:absolute;top:50.35%;left:36.3%;width:62%;margin:0;
+  font:820 8.5cqw/1.08 Montserrat,sans-serif;letter-spacing:-.052em;
+  white-space:nowrap;transform:skewX(-9deg);color:#08164a;
 }
-h1{margin:0;font:750 12.7cqw/1.1 Montserrat,sans-serif;letter-spacing:-.045em}
-p{width:96%;margin:5cqw auto 0;font-size:max(16px,5.45cqw);line-height:1.42;text-wrap:balance}
-nav{display:flex;margin:8cqw auto 0;justify-content:space-between;width:93%}
-nav a{display:grid;place-items:center;gap:2cqw;min-width:44px;min-height:44px;width:30%;border-radius:6px;font-weight:500;font-size:max(14px,4.6cqw)}
+h1 span{color:#064cda}
+p{
+  position:absolute;top:56.4%;left:33.5%;width:65%;margin:0;
+  font-size:3.48cqw;letter-spacing:-.025em;line-height:1.17;
+  text-wrap:balance;font-weight:500;
+}
+nav{
+  position:absolute;left:60%;width:39.5%;top:71.2%;transform:translateY(-50%);
+  display:flex;justify-content:space-evenly;
+}
+nav a{
+  display:grid;place-items:center;align-content:center;gap:1.2cqw;min-height:44px;
+  width:calc(100% / 3);border-radius:6px;font-weight:600;font-size:2.95cqw;
+}
+nav a:focus-visible{outline-offset:-2px;box-shadow:none}
 nav a:hover{color:#0057ff}
 nav svg,.voltar svg{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.75}
-nav svg{width:max(23px,10cqw);height:auto}
+nav svg{width:var(--icone);height:auto}
 .voltar{
-  display:flex;align-items:center;justify-content:center;gap:4cqw;
-  margin:10cqw auto 0;min-height:max(48px,18cqw);border-radius:100px;
-  background:#d6006d;color:white;font:750 5.35cqw/1.2 Montserrat,sans-serif;
+  position:absolute;left:50%;top:92.7%;transform:translate(-50%,-50%);
+  display:flex;align-items:center;justify-content:center;
+  width:var(--controle);min-height:max(48px,var(--controle) * .18);border-radius:100px;
+  background:linear-gradient(#e9107f,#d6006d 46%,#bd0060);color:white;
+  font:800 calc(var(--controle) * .057)/1.2 Montserrat,sans-serif;
+  white-space:nowrap;letter-spacing:-.02em;gap:.7em;
+  box-shadow:inset 0 1px #ffffff73,inset 0 -2px #7a003e59,0 4px 14px #071a3a44;
 }
-.voltar svg{width:7.5cqw;height:auto;border:1.5px solid;border-radius:50%;padding:1cqw}
-.voltar:hover{box-shadow:0 4px 14px #071a3a38}
+.voltar svg{width:1.48em;height:auto;border:.08em solid;border-radius:50%;padding:.18em}
+.voltar:hover{background:#bd0060}
 @media(max-width:740px){
-  main{--topo:clamp(94px,14svh,124px);--foto:48vw;--centro:24vw;--base:clamp(44px,100svh - var(--topo) - 145vw,19svh)}
-  .mensagem{left:24%;width:48vw;padding:min(11vw,8svh) 0 max(13vw,36px)}
-  .selo{font-size:max(9px,5.5cqw);border-width:1px;padding:.48em .7em}
-  .numero{margin:.21em 0}
-  p{font-size:max(13px,7.25cqw);line-height:1.4;margin-top:7cqw}
-  nav{width:100%;margin-top:11cqw}
-  nav a{font-size:max(11px,6.1cqw);gap:3cqw}
-  nav svg{width:max(22px,12cqw)}
-  .voltar{margin-top:11cqw;min-height:max(46px,20cqw);font-size:max(9px,6.15cqw);gap:2.2cqw;letter-spacing:-.025em}
-  .voltar svg{width:9cqw;border-width:1px}
-  .pista .curva{display:none}
-}
-@media(min-width:741px){
-  .pista .onda{display:none}
+  main{--controle:48vw;--icone:max(22px,5.76vw)}
+  .voltar{min-height:max(46px,var(--controle) * .2);font-size:calc(var(--controle) * .063);gap:.38em}
 }
 @media(max-height:620px) and (min-width:560px){
-  main{--topo:78px;--foto:clamp(165px,35svh,215px);--centro:26vw;--base:0px}
-  .mensagem{left:24%;width:min(45vw,clamp(228px,43svh,280px));padding:10px 0 40px}
-  .numero{margin:.12em 0}
-  p{font-size:max(13px,5.6cqw);margin-top:4cqw}
-  nav{margin-top:5cqw}
-  nav a{font-size:12px;gap:1cqw}
-  nav svg{width:24px}
-  .voltar{margin-top:6cqw;min-height:44px;font-size:5.6cqw}
-  .pista .curva{display:inline}
-  .pista .onda{display:none}
+  main{width:390px;--controle:min(45vw,clamp(228px,43svh,280px));--icone:24px}
+  .voltar{min-height:44px;font-size:calc(var(--controle) * .058)}
+}
+@container (max-width:410px){
+  .selo{font-size:clamp(2.38cqw,8.5px,2.58cqw);gap:.6cqw;padding-inline:1.2cqw}
+  nav{left:auto;right:0;width:clamp(40%,132px,41.25%)}
+  p{font-size:clamp(3.5cqw,12px,3.75cqw)}
+  nav a{font-size:clamp(2.95cqw,10px,3.15cqw)}
+}
+
+/* Em telas mais altas que o JPG, prolonga apenas o azul do topo. */
+@media(max-aspect-ratio:9/16) and (max-width:756px){
+  body{
+    align-items:end;
+    background:linear-gradient(90deg,#145ade,#1048b9 30%,#103ba1,#0e2d80 70%,#0b1550);
+  }
+  main{box-shadow:none}
+  .logo{
+    --folga:calc(100svh - 100%);
+    width:min(46%,34% + (100svh - 177.778cqw) * .32);
+    left:50%;translate:-50% 0;
+    top:calc(2.45% - var(--folga) * .63);
+  }
 }
 </style>
 </head>
 <body>
 <main>
-  <svg class="faixa" viewBox="0 0 1440 150" preserveAspectRatio="none" aria-hidden="true">
-    <path fill="#0057ff" d="M0 0H1440V65C960 4 682 156 0 149Z"/>
-    <path fill="#d6006d" d="M895 64Q1165 30 1440 65V68Q1165 32 895 64"/>
-  </svg>
+  <img src="/franforfit-previa-v76/img/fran-404-base-sem-logotipo.jpg" width="756" height="1344" alt="">
   <a class="logo" href="/franforfit-previa-v76/#inicio" aria-label="FranForFit, voltar ao início">
-    <img src="/franforfit-previa-v76/img/404-logo.png" width="488" height="426" alt="FranForFit — Treinamento Personalizado">
+    <img src="/franforfit-previa-v76/img/404-logo.png" width="488" height="426" alt="">
   </a>
-  <div class="fran" aria-hidden="true">
-    <svg class="pista" viewBox="0 0 399 894" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <pattern id="textura" patternUnits="userSpaceOnUse" width="160" height="400">
-          <image href="/franforfit-previa-v76/img/404-raia.webp" width="161" height="401" preserveAspectRatio="none"/>
-        </pattern>
-      </defs>
-      <path fill="url(#textura)" d="M-4000 370C-700 370 387 310 387 495C387 603 97 603 97 709C97 896 278 864 420 846C740 804 847 800 1170 853S1770 740 2200 833S3400 734 4000 800V2000H-4000V710C-945 710 120 520 120 478C120 412 -1250 410 -4000 410Z"/>
-      <g fill="none" stroke="white" stroke-width="3.5">
-        <path d="M-4000 380C-850 380 330 326 330 490C330 589 31 590 31 703C31 915 285 894 420 878C740 836 847 832 1170 885S1770 777 2200 870S3400 771 4000 837"/>
-        <path class="curva" d="M-4000 388C-900 388 276 349 276 488C276 564 -3 576 -2 694V869Q-2 896 23 896H335C540 896 832 887 1170 950S1770 828 2200 915S3400 826 4000 898"/>
-        <path class="onda" stroke-width="10" d="M-100 899H375C554 899 778 869 1000 934"/>
-        <path d="M-4000 396C-900 396 221 365 221 484C221 560 -115 575 -115 731C-115 1080 617 861 1170 1010S2700 900 4000 1080"/>
-        <path d="M-4000 404C-975 404 173 385 173 480C173 536 -252 576 -252 715C-252 1220 627 935 1170 1100S2700 1000 4000 1150"/>
+  <div class="selo">PÁGINA NÃO ENCONTRADA</div>
+  <svg class="numero" viewBox="0 0 1890 840" role="img" aria-label="404">
+    <defs>
+      <linearGradient id="azul" x1="0" y1="0" x2=".3" y2="1">
+        <stop stop-color="#003298"/>
+        <stop offset=".32" stop-color="#0057ff"/>
+        <stop offset=".72" stop-color="#012da9"/>
+        <stop offset="1" stop-color="#060e53"/>
+      </linearGradient>
+      <!-- Contornos adaptados da Montserrat Black, em unidades da fonte. -->
+      <path id="quatro" d="M23 580V430L320 0H542L266 397H417V242H615V397H708V580H615V700H410V580Z"/>
+      <path id="zero" fill-rule="evenodd" d="M346-16C536-16 663 118 663 350S536 716 346 716 29 582 29 350 156-16 346-16ZM346 156Q246 156 246 350T346 544Q446 544 446 350T346 156Z"/>
+      <clipPath id="raias4"><use href="#quatro"/></clipPath>
+      <clipPath id="raias0"><use href="#zero" clip-rule="evenodd"/></clipPath>
+      <g id="pista4">
+        <use href="#quatro" x="12" y="16" fill="#06113e"/>
+        <use href="#quatro" fill="url(#azul)"/>
+        <g clip-path="url(#raias4)" fill="white">
+          <path d="M322-10Q496 86-5 391V412Q513 88 322-10"/>
+          <path d="M345-10C533 90 323 296-12 483V504C342 302 544 88 345-10"/>
+          <path d="M370-10C612 87 461 312-10 583V609C470 324 624 85 370-10"/>
+          <path d="M398-10C772 93 560 431 85 723H124C600 411 779 92 398-10"/>
+          <path d="M426-10Q1066 143 378 731H408Q1088 130 426-10"/>
+        </g>
       </g>
-    </svg>
-    <img src="/franforfit-previa-v76/img/404-fran.webp" width="399" height="894" alt="">
-  </div>
-  <div class="mensagem">
-    <div class="selo">PÁGINA NÃO ENCONTRADA</div>
-    <div class="numero">404</div>
-    <h1>Fora da pista!</h1>
-    <p>Ops! Esta página saiu da pista e não foi encontrada. Mas seu treino continua por aqui.</p>
-    <nav aria-label="Navegação">
-      <a href="/franforfit-previa-v76/#inicio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10 12 2l9 8v12h-6v-8H9v8H3Z"/></svg>Início</a>
-      <a href="/franforfit-previa-v76/#inicio"><svg viewBox="0 0 24 24" aria-hidden="true"><g transform="rotate(-45 12 12)"><rect x="3" y="5" width="4" height="14" rx="1"/><rect x="17" y="5" width="4" height="14" rx="1"/><path d="M0 9v6m24-6v6M7 10h10M7 14h10M0 12h3m18 0h3"/></g></svg>Treinos</a>
-      <a href="/franforfit-previa-v76/#duvidas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3c-1 1-1 4 1 8a21 21 0 0 0 10 10c4 1.5 7 1 7.5-.5l.4-4a1 1 0 0 0-.8-1l-4.7-1.2a1 1 0 0 0-1 .3L13.5 17a17 17 0 0 1-6.6-6.6l2.4-2a1 1 0 0 0 .3-1L8.3 3a1 1 0 0 0-1-.8Z"/></svg>Contato</a>
-    </nav>
-    <a class="voltar" href="/franforfit-previa-v76/#inicio">VOLTAR PARA O TREINO<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></a>
-  </div>
+    </defs>
+    <g transform="translate(154 20) skewX(-12) scale(.815 1)">
+      <use href="#pista4"/>
+      <g transform="translate(706)">
+        <use href="#zero" x="12" y="16" fill="#06113e"/>
+        <use href="#zero" fill="url(#azul)"/>
+        <g clip-path="url(#raias0)" fill="white">
+          <path d="M253-27Q513 38-6 345V368Q536 38 253-27"/>
+          <path d="M285-24C517 39 330 293-15 482V505C344 296 529 39 285-24"/>
+          <path d="M312-22C650 49 349 429 14 594L23 614C368 432 662 49 312-22"/>
+          <path d="M340-20C847 45 497 525 104 718H143C523 519 853 38 340-20"/>
+          <path d="M377-20C953 43 771 492 310 748H354C797 481 953 34 377-20"/>
+        </g>
+      </g>
+      <use href="#pista4" x="1390"/>
+    </g>
+    <g fill="#071e84">
+      <path d="M70 830Q332 744 620 660Q558 717 381 761Z"/>
+      <path d="M654 683Q775 833 1193 645Q890 892 654 683"/>
+      <path d="M1202 830Q1464 744 1752 660Q1690 717 1513 761Z"/>
+    </g>
+    <path fill="#d6006d" d="M158 831Q499 743 598 697Q516 774 158 831M668 707Q821 818 1175 672Q866 852 668 707M1290 831Q1631 743 1730 697Q1648 774 1290 831"/>
+  </svg>
+  <h1>Fora da <span>pista!</span></h1>
+  <p>Ops! Esta página saiu da pista e não foi encontrada. Mas <strong>seu treino continua por aqui.</strong></p>
+  <nav aria-label="Navegação">
+    <a href="/franforfit-previa-v76/#inicio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10 12 2l9 8v12h-6v-8H9v8H3Z"/></svg>Início</a>
+    <a href="/franforfit-previa-v76/#inicio"><svg viewBox="0 0 24 24" aria-hidden="true"><g transform="rotate(-45 12 12)"><rect x="3" y="5" width="4" height="14" rx="1"/><rect x="17" y="5" width="4" height="14" rx="1"/><path d="M0 9v6m24-6v6M7 10h10M7 14h10M0 12h3m18 0h3"/></g></svg>Treinos</a>
+    <a href="/franforfit-previa-v76/#duvidas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3c-1 1-1 4 1 8a21 21 0 0 0 10 10c4 1.5 7 1 7.5-.5l.4-4a1 1 0 0 0-.8-1l-4.7-1.2a1 1 0 0 0-1 .3L13.5 17a17 17 0 0 1-6.6-6.6l2.4-2a1 1 0 0 0 .3-1L8.3 3a1 1 0 0 0-1-.8Z"/></svg>Contato</a>
+  </nav>
+  <a class="voltar" href="/franforfit-previa-v76/#inicio">VOLTAR PARA O TREINO<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></a>
 </main>
 </body>
 </html>
