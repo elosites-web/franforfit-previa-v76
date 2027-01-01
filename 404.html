@@ -4,21 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Fora da pista! | FranForFit</title>
-<script>
-if (/^https?:$/.test(location.protocol) && !/^\/404(?:\.html)?$/.test(location.pathname)) {
- const base=document.createElement('base');
- base.href='/';
- document.head.append(base);
-}
-</script>
+<title>404 — Fora da pista! | FranForFit</title>
+<base href="/franforfit-previa-v76/">
 <link rel="icon" href="img/monograma.svg">
 <style>
 @font-face{font-family:Inter;src:url(fonts/inter.woff2)}
 *{box-sizing:border-box}
 body{margin:0;background:#02143b;color:white;font-family:Inter,Arial,sans-serif;min-height:100svh;display:grid;place-items:center}
-main{position:relative;width:min(100vw,max(375px,56svh));container-type:inline-size;overflow:hidden}
-img{display:block;width:100%}
+main{position:relative;width:100%;max-width:clamp(390px,56svh,660px);aspect-ratio:938/1676;container-type:inline-size;overflow:hidden}
+img{display:block;width:100%;height:auto}
 a{color:white;text-decoration:none}
 a:focus-visible{outline:3px solid white;outline-offset:2px}
 .logo{position:absolute;left:4%;top:7%;width:24%;filter:drop-shadow(0 0 5px #68adff99) drop-shadow(0 0 10px #004cff)}
@@ -30,7 +24,7 @@ a:focus-visible{outline:3px solid white;outline-offset:2px}
 .voltar svg{width:5.9cqw;height:5.9cqw;border:1px solid;border-radius:50%;padding:1cqw}
 svg{fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
 nav{position:absolute;left:3%;top:74.5%;width:43%;display:flex;justify-content:space-between}
-nav a{display:grid;justify-items:center;align-content:center;gap:1cqw;width:33.33%;min-height:max(44px,11cqw);font-size:2.35cqw;font-weight:700}
+nav a{display:grid;justify-items:center;align-content:center;gap:1cqw;width:33.33%;min-height:max(44px,11cqw);font-size:max(10px,2.35cqw);font-weight:700}
 nav svg{width:6.8cqw;height:6.8cqw;background:#003ce5;border-radius:50%;padding:1cqw}
 nav a:hover svg,.voltar:hover{background:#135aff}
 .onda{position:absolute;inset:0 0 auto;width:100%;fill:#003ce5;stroke:none}
@@ -40,10 +34,10 @@ nav a:hover svg,.voltar:hover{background:#135aff}
 </head>
 <body>
 <main>
-<img data-src="img/404-fran.webp" alt="404 — Fora da pista! Ops! Esta página saiu da pista e não foi encontrada. Mas seu treino continua por aqui.">
+<img width="938" height="1676" src="img/404-fran.webp" alt="404 — Fora da pista! Ops! Esta página saiu da pista e não foi encontrada. Mas seu treino continua por aqui.">
 <svg class="onda" viewBox="0 0 540 68" aria-hidden="true"><path d="M0 0H540V51C373 30 304 86 139 57Q60 43 0 57Z"/></svg>
 <div class="selo"><svg viewBox="0 0 40 32" aria-hidden="true"><rect x="1" y="1" width="38" height="30" rx="8"/><path d="M5 16h3m7 0h10m7 0h3M11 10H8v12h3m18-12h3v12h-3"/><rect x="11" y="7" width="4" height="18" rx="2"/><rect x="25" y="7" width="4" height="18" rx="2"/></svg>PÁGINA<br>NÃO ENCONTRADA</div>
-<a class="logo" href="index.html#inicio" aria-label="FranForFit, voltar ao início"><img data-src="img/logo-branco.svg" alt=""></a>
+<a class="logo" href="index.html#inicio" aria-label="FranForFit, voltar ao início"><img src="img/logo-branco.svg" alt=""></a>
 <a class="voltar" href="index.html#planilha">VOLTAR PARA O TREINO<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></a>
 <nav aria-label="Navegação">
 <a href="index.html#inicio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 11 12 2l10 9m-17-2v12h5v-7h4v7h5V9"/></svg>INÍCIO</a>
@@ -51,4 +45,4 @@ nav a:hover svg,.voltar:hover{background:#135aff}
 <a href="index.html#contato"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21 3 12C-2 5 7 0 12 6c5-6 14-1 9 6ZM3 12h5l2-3 3 6 2-3h6"/></svg>CONTATO</a>
 </nav>
 </main>
-<script>for(const img of document.images) img.src=img.dataset.src</script></body></html>
+</body></html>
