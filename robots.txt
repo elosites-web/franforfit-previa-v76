@@ -1,0 +1,12 @@
+# Prévia. O noindex está nos HTML e no cabeçalho X-Robots-Tag.
+# Permitir a leitura dessas diretivas e o acesso dos serviços de compartilhamento.
+# Não anunciar o mapa da prévia. Revisar estas regras antes de publicar.
+User-agent: *
+Disallow: /sitemap.xml
+Allow: /
+
+# Impedir a coleta da prévia pelos robôs de treinamento abaixo.
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: Google-Extended
+Disallow: /
